@@ -1,0 +1,4 @@
+Customer
+Product
+Sale
+SaleItem
