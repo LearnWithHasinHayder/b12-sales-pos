@@ -8,5 +8,8 @@ class MediaFileForm(forms.ModelForm):
         fields = ['title', 'file']
         widgets = {
             'title': forms.TextInput(attrs={'class': 'form-control'}),
-            'file': forms.FileInput(attrs={'class': 'form-control'}),
+            'file': forms.FileInput(attrs={
+                'class': 'form-control',
+                'accept': 'application/pdf,image/*'   # UI hint
+            }),
         }

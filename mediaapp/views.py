@@ -21,5 +21,6 @@ def file_list(request):
 
 def delete_file(request, pk):
     file = get_object_or_404(MediaFile, pk=pk)
-    file.delete()
+    file.file.delete()  # Delete the actual file from storage
+    file.delete()  # Delete the database record
     return redirect('mediaapp:file_list')
