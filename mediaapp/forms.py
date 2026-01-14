@@ -1,0 +1,12 @@
+from django import forms
+from .models import MediaFile
+
+
+class MediaFileForm(forms.ModelForm):
+    class Meta:
+        model = MediaFile
+        fields = ['title', 'file']
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'file': forms.FileInput(attrs={'class': 'form-control'}),
+        }
